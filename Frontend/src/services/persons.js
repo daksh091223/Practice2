@@ -1,5 +1,7 @@
 import axios from 'axios'
-const baseUrl='http://localhost:3001/persons'
+const baseUrl = import.meta.env.VITE_API_URL
+  ? `${import.meta.env.VITE_API_URL}/persons`
+  : 'http://localhost:3001/api/persons'
 
 const getAll=()=>{
     const request=axios.get(baseUrl)
